@@ -36,6 +36,11 @@ struct ConfigResponse {
 // ── server ───────────────────────────────────────────────────────────────────
 
 pub async fn run_server(manager: Arc<ClockManager>) {
+    let port = std::env::var("HTTP_PORT")
+        .ok()
+        .and_then(|v| v.parse::<u16>().ok())
+        .unwrap_or(8888);
+
     let app = Router::new()
         .route("/", get(web_panel))
         .route("/api/config", get(api_get_config))
@@ -43,11 +48,12 @@ pub async fn run_server(manager: Arc<ClockManager>) {
         .route("/api/enabled", post(api_set_enabled))
         .with_state(manager);
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
+    let addr = format!("0.0.0.0:{port}");
+    let listener = tokio::net::TcpListener::bind(&addr)
         .await
-        .expect("failed to bind :3000");
+        .unwrap_or_else(|e| panic!("failed to bind {addr}: {e}"));
 
-    println!("[http] web panel → http://0.0.0.0:3000");
+    println!("[http] web panel → http://{addr}");
     axum::serve(listener, app).await.unwrap();
 }
 
