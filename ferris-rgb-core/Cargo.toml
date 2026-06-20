@@ -10,6 +10,11 @@ pi = ["rpi-led-matrix"]
 rpi-led-matrix = { version = "0.4.0", optional = true }
 
 [dependencies]
-
+async-nats  = "0.38"
+axum        = "0.8"
+futures     = "0.3"
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+tokio       = { version = "1", features = ["full"] }
 
 [dev-dependencies]

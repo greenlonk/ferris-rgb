@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 ferris-rgb-core = { path = "../ferris-rgb-core" }
+tokio           = { version = "1", features = ["full"] }

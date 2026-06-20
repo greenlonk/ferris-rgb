@@ -1,3 +1,4 @@
+pub mod clock_manager;
 pub mod display_service;
 
 #[cfg(test)]

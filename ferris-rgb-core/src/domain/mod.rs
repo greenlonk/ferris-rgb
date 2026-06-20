@@ -1,4 +1,5 @@
 mod content;
+pub mod clock_config;
 pub(crate) mod matrix;
 pub(crate) mod matrix_traits;
 
