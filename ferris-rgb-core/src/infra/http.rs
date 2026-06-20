@@ -106,7 +106,7 @@ async fn api_set_enabled(
 
 // ── embedded web panel ────────────────────────────────────────────────────────
 
-static PANEL_HTML: &str = r#"<!DOCTYPE html>
+static PANEL_HTML: &str = r##"<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -327,4 +327,4 @@ static PANEL_HTML: &str = r#"<!DOCTYPE html>
 </script>
 </body>
 </html>
-"#;
+"##;
